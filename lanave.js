@@ -33,8 +33,9 @@ const https = require('https');
 //
 // Códigos de producto del cliente 2497 (SUPRABOND), tipo 02 crédito. El 243
 // está dado de alta en producción pero no en el ambiente de prueba (Gabriel,
-// 25/11/2026): si lo rechaza, el error tiene que verse, no reemplazarse en
-// silencio por el 244, que es más caro.
+// 25/11/2026). La Nave confirmó (3/12/2026) que no lo va a habilitar en
+// testing: el primer 243 real se ve recién en producción. Si lo rechaza, el
+// error tiene que verse, no reemplazarse en silencio por el 244, que es más caro.
 const RANGOS = [
   { producto: 241, hasta: 5, nombre: 'Bulto hasta 5 kg' },
   { producto: 242, hasta: 10, nombre: 'Bulto hasta 10 kg' },
