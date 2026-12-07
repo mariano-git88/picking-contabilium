@@ -312,9 +312,10 @@ function crearCliente({ cliente, pwd, ambiente }) {
       valorCR: 0,
       facturaCR: '',
       telefonoDest: telefono || '',
-      // Vacío. La Nave (3/12/2026) aclaró que NO le escribe al destinatario
-      // con los cambios de estado: el campo solo queda guardado. Los estados
-      // llegan por webhook a GSU, y avisarle al cliente sería cosa nuestra.
+      // Vacío a propósito. Con un mail, La Nave SÍ le escribe al destinatario
+      // en algunos cambios de estado (reunión del 7/12/2026; cuáles, está por
+      // confirmarse; el mail del 3/12 decía que no). Qué se le avisa al
+      // cliente lo decide GSU, y nadie lo decidió todavía.
       mailDest: '',
       latitudDest: '',
       longitudDest: ''
