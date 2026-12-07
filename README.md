@@ -286,9 +286,9 @@ y viaja como `lanave.json`. **Solo entran al paquete si son de producción**
 archivo, la opción de La Nave no aparece. La contraseña va en el cuerpo de
 cada pedido a La Nave: nunca se escribe en la consola.
 
-**Antes de usarlo en serio:** La Nave tiene que escanear una etiqueta nuestra.
-El EPL que mandan usa Interleaved 2 of 5 (aunque por mail dijeron Code 128) y
-la etiqueta lo reproduce así.
+**Código de barras: CODE128.** El EPL que manda La Nave usa Interleaved 2 of 5,
+pero se les mandaron las dos versiones del mismo remito y eligieron CODE128
+(7/12/2026). La etiqueta siempre lo imprime en CODE128.
 
 ## Respaldo
 Lo que hay que respaldar es **`armados.json`** (el historial de pedidos

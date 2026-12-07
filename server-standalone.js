@@ -2181,9 +2181,9 @@ async function descartarDespachoLaNave(orderId) {
 // código de barras, agrandados); abajo, lo nuestro: orden, número de bulto
 // y su peso, para que cada etiqueta vaya al bulto que corresponde.
 //
-// El código de barras: el EPL usa el tipo "2" (Interleaved 2 of 5), aunque el
-// mail de La Nave decía CODE128. Se respeta lo que dice la etiqueta. Antes de
-// usarlo en serio, La Nave tiene que escanear una etiqueta nuestra.
+// El código de barras va SIEMPRE en CODE128, aunque el EPL de La Nave trae el
+// tipo "2" (Interleaved 2 of 5). Se les mandaron las dos versiones del mismo
+// remito y La Nave (Claudio Moreno, IT) eligió CODE128 (7/12/2026).
 const LN_ESCALA = 1.45;
 const LN_ORIGEN_X = 50; // el EPL arranca en x=65: corremos todo a la izquierda
 const LN_ARRIBA = 20;
@@ -2192,16 +2192,14 @@ const EPL_FUENTES = { 1: [8, 12], 2: [10, 16], 3: [12, 20], 4: [14, 24], 5: [32,
 function lnX(x) { return Math.max(0, Math.round((x - LN_ORIGEN_X) * LN_ESCALA)); }
 function lnY(y) { return Math.round(y * LN_ESCALA) + LN_ARRIBA; }
 
-function zplBarrasI25(x, y, dato, angosta, alto) {
-  return `^FO${x},${y}^BY${angosta},3.0,${alto}^B2N,${alto},N,N,N^FD${zplEscape(dato)}^FS`;
+function zplBarrasCode128(x, y, dato, angosta, alto) {
+  return `^FO${x},${y}^BY${angosta},3.0,${alto}^BCN,${alto},N,N,N^FD${zplEscape(dato)}^FS`;
 }
 
 function zplBarrasDesdeEPL(b) {
   const angosta = Math.max(2, Math.round(b.angosta * LN_ESCALA));
   const alto = Math.round(b.alto * LN_ESCALA);
-  if (b.tipo === '2' || b.tipo === '2C') return zplBarrasI25(lnX(b.x), lnY(b.y), b.dato, angosta, alto);
-  // Cualquier otro tipo: Code 128, que es lo que dijo La Nave por mail.
-  return `^FO${lnX(b.x)},${lnY(b.y)}^BY${angosta},3.0,${alto}^BCN,${alto},N,N,N^FD${zplEscape(b.dato)}^FS`;
+  return zplBarrasCode128(lnX(b.x), lnY(b.y), b.dato, angosta, alto);
 }
 
 function zplTextoDesdeEPL(t) {
@@ -2224,7 +2222,7 @@ function zplLaNaveReconstruida({ codigoBarra, envio, reg, k }) {
     zplTexto(20, 20, 30, 'LaNave-CargoPostal'),
     zplTexto(20, 60, 30, reg.destinatario),
     zplTexto(20, 95, 26, reg.direccion, { lineas: 2 }),
-    zplBarrasI25(80, 160, codigoBarra, 3, 70),
+    zplBarrasCode128(80, 160, codigoBarra, 3, 70),
     zplTexto(20, 245, 28, `Remito ${envio.agencia || '001'} ${envio.remito} - ${envio.localidadLaNave || reg.localidad}`),
     zplTexto(20, 285, 26, `${envio.producto} ${String(envio.nombre || '').toUpperCase()} - ${envio.clave} - ${k + 1}/${envio.bultos}`),
     zplTexto(20, 325, 24, 'Etiqueta reconstruida: faltan los codigos de clasificacion de La Nave.')
