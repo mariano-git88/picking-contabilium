@@ -2263,7 +2263,9 @@ function generarZplLaNave({ reg, envio, k, cliente, totalBultos }) {
     zplTexto(20, Y0 + 115, 54, `Bulto ${bulto} de ${totalBultos} - ${String(kilos).replace('.', ',')} kg`),
     zplTexto(20, Y0 + 180, 28, `${envio.nombre} - ${k + 1}/${envio.bultos} de este envio`),
     `^FO20,${Y0 + 220}^GB760,2,2^FS`,
-    zplTexto(20, Y0 + 232, 34, razonSocial, { lineas: 2 }),
+    // Hasta 82 caracteres en el padrón (10/12/2026): las más largas van con
+    // letra un poco más chica para que entren en dos renglones con margen.
+    zplTexto(20, Y0 + 232, razonSocial.length > 60 ? 30 : 34, razonSocial, { lineas: 2 }),
     zplTexto(20, Y0 + 308, 28, fantasia ? `(${fantasia})` : ''),
     zplTexto(20, Y0 + 345, 28, 'Direccion: ' + direccion, { lineas: 2 }),
     zplTexto(20, Y0 + 410, 26, observaciones ? 'Obs.: ' + observaciones : '', { lineas: 2 }),
