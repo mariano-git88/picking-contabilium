@@ -127,3 +127,14 @@ test('un texto con comas adentro no se parte', () => {
   const e = ln.parsearEtiquetaEPL('A65,90,0,2,1,1,N,"RUTA 8, KM 20, LOCAL 3"');
   assert.equal(e.textos[0].texto, 'RUTA 8, KM 20, LOCAL 3');
 });
+
+test('nuestra parte de la etiqueta lleva la razón social primero (la de la factura)', () => {
+  assert.deepEqual(ln.nombresParaEtiqueta({ NombreFantasia: 'FERRETERIA X', RazonSocial: 'X SA' }),
+    { razonSocial: 'X SA', fantasia: 'FERRETERIA X' });
+  // Sin fantasía, o con la misma que la razón social: el nombre va una sola vez.
+  assert.deepEqual(ln.nombresParaEtiqueta({ NombreFantasia: '', RazonSocial: 'X SA' }), { razonSocial: 'X SA', fantasia: '' });
+  assert.deepEqual(ln.nombresParaEtiqueta({ NombreFantasia: 'x  sa ', RazonSocial: 'X SA' }), { razonSocial: 'X SA', fantasia: '' });
+  // Sin razón social: la fantasía hace de nombre.
+  assert.deepEqual(ln.nombresParaEtiqueta({ NombreFantasia: 'FERRETERIA X', RazonSocial: '' }), { razonSocial: 'FERRETERIA X', fantasia: '' });
+  assert.deepEqual(ln.nombresParaEtiqueta(null), { razonSocial: 'Cliente no identificado', fantasia: '' });
+});

@@ -180,6 +180,19 @@ function destinatarioDelCliente(cliente) {
   };
 }
 
+// Los nombres para la parte NUESTRA de la etiqueta (la de abajo). Va primero
+// la razón social, porque es la que dice la copia de la factura que viaja en
+// el bulto: con solo el nombre fantasía, el depósito no sabía a qué factura
+// correspondía cada bulto (Dayana, 10/12/2026). La fantasía va abajo, y solo
+// si dice algo distinto.
+function nombresParaEtiqueta(cliente) {
+  const norm = s => String(s || '').trim().toUpperCase().replace(/\s+/g, ' ');
+  const razonSocial = String((cliente && cliente.RazonSocial) || '').trim();
+  const fantasia = String((cliente && cliente.NombreFantasia) || '').trim();
+  if (!razonSocial) return { razonSocial: fantasia || 'Cliente no identificado', fantasia: '' };
+  return { razonSocial, fantasia: norm(fantasia) && norm(fantasia) !== norm(razonSocial) ? fantasia : '' };
+}
+
 // --- Etiqueta EPL -------------------------------------------------------------
 //
 // Se guarda la etiqueta "desarmada": los textos con su posición, el código de
@@ -386,6 +399,7 @@ module.exports = {
   localidadDelCliente,
   normalizarLocalidad,
   destinatarioDelCliente,
+  nombresParaEtiqueta,
   limpiarTexto,
   parsearEtiquetaEPL,
   crearCliente
