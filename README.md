@@ -286,9 +286,10 @@ y viaja como `lanave.json`. **Solo entran al paquete si son de producción**
 archivo, la opción de La Nave no aparece. La contraseña va en el cuerpo de
 cada pedido a La Nave: nunca se escribe en la consola.
 
-**Código de barras: CODE128.** El EPL que manda La Nave usa Interleaved 2 of 5,
-pero se les mandaron las dos versiones del mismo remito y eligieron CODE128
-(7/12/2026). La etiqueta siempre lo imprime en CODE128.
+**Código de barras: Interleaved 2 of 5** (Intercalado 2 de 5), igual que el EPL
+que manda La Nave. El 7/12/2026 La Nave había elegido CODE128 mirando imágenes;
+con las pruebas reales Gabriel confirmó que lo óptimo es el I2of5 (11/12/2026,
+v1.8.2). Si el dato no son dígitos en cantidad par, cae a CODE128.
 
 ## Respaldo
 Lo que hay que respaldar es **`armados.json`** (el historial de pedidos
